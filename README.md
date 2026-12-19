@@ -1,12 +1,37 @@
 # Cinevo — Movie Ticket Booking Platform
 
+**Live Demo:** [cinevo-ticket-booking-platform.vercel.app](https://cinevo-ticket-booking-platform.vercel.app/)
+
 Cinevo is a full-stack cinema booking web platform featuring server-side movie search and pagination, showtime scheduling, an interactive seat reservation grid, user authentication, and admin management.
+
+---
+
+## Screenshots
+
+![Cinevo Home & Movie Catalogue](./assets/screenshots/home-catalogue.png)
+
+---
+
+## Overview & Problem Statement
+
+Cinema booking platforms must coordinate movie discovery, venue/screen schedules, and concurrent seat selection without double-booking or inconsistent pricing. Cinevo models this end-to-end with a RESTful Express 5 backend, PostgreSQL schema managed via Drizzle ORM migrations, Zod input validation, and an interactive React 19 client.
+
+---
+
+## Architecture Overview
+
+```mermaid
+flowchart LR
+  Client["React 19 + Vite 8 + Tailwind 4"] -->|"REST JSON + JWT"| API["Express 5 API (:5000)"]
+  API -->|"Zod Validation & Auth"| Modules["Controllers & Services (Movies, Cinemas, Screens, Showtimes, Bookings)"]
+  Modules -->|"Drizzle ORM (node-postgres)"| PG[("PostgreSQL 17 (Docker Compose)")]
+```
 
 ---
 
 ## Technology Stack
 
-- **Backend**: Node.js (ES Modules), Express 4, Drizzle ORM, `pg` (node-postgres), Zod, JWT (`jsonwebtoken`), Node Test Runner (`node --test`).
+- **Backend**: Node.js (ES Modules), Express 5 (`5.3.0`), Drizzle ORM, `pg` (node-postgres), Zod, JWT (`jsonwebtoken`), Helmet, Node Test Runner (`node --test`).
 - **Frontend**: React 19, Vite 8, Tailwind CSS 4, ESLint 10, Vanilla CSS design tokens.
 - **Database & Infrastructure**: PostgreSQL 17 via Docker & Docker Compose, Drizzle Kit for schema migrations.
 
@@ -243,3 +268,10 @@ npm run build
 
 - **Booking Creation Verification**: During the Phase 3 read-only verification audits, runtime booking submission was intentionally omitted to prevent modifying test accounts or writing unverified records to the development database.
 - **Frontend API Base URL**: `frontend/src/lib/api.js` points to `http://localhost:5000/api`. In containerized or reverse-proxy production deployments, this should be made configurable via Vite environment variables (`import.meta.env.VITE_API_URL`).
+
+---
+
+## Author
+
+**Nimit Jain** — Full-Stack AI Engineer | Software Developer  
+[Portfolio](https://nimitjain-portfolio.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/nimit-jain11/) · [GitHub](https://github.com/jnimit11)
